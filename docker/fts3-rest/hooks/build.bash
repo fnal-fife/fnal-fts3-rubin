@@ -1,6 +1,6 @@
 #!/bin/bash
 
-FTS_VERSION=3.14.3
+FTS_VERSION=3.14.5
 IMAGE_VERSION=0.2.0
 
 podman build --platform linux/amd64 \
