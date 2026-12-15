@@ -1,18 +1,18 @@
-FROM almalinux:9.8
+FROM almalinux:9.9
 
 ARG IMAGE_VERSION=dev
 ARG S6_OVERLAY_VERSION=3.2.2.0
+ARG FTS_VERSION=3.14.4
 
-LABEL fts-version="3.14.3" \
+LABEL fts-version="${FTS_VERSION}" \
       image-version="${IMAGE_VERSION}" \
       description="FTS3 Monitoring Container" \
       maintainer="Dennis Lee <dylee@fnal.gov>" \
-      fts_monitoring_version="3.14.3"
+      fts_monitoring_version="${FTS_VERSION}"
 
 #> Add supported Alma9 repos
 ADD http://fts-repo.web.cern.ch/fts-repo/fts3-el9.repo \
     http://fts-repo.web.cern.ch/fts-repo/fts3-depend.repo \
-#    almalinux-crb.repo \
     /etc/yum.repos.d
 
 #> Update image
@@ -25,13 +25,11 @@ dnf clean all
 rm -rf /var/cache/dnf
 EOF
 
-# COPY --from=django /tmp/dummy-repo/x86_64/django-provide-1.0-1.el9.x86_64.rpm /tmp/
-
 #> Install FTS
 RUN <<EOF
 dnf install -y \
-  fts-monitoring-3.14.3 \
-  fts-monitoring-selinux-3.14.3 \
+  fts-monitoring-${FTS_VERSION} \
+  fts-monitoring-selinux-${FTS_VERSION} \
   python3-sqlalchemy \
   gridsite \
   procps which \

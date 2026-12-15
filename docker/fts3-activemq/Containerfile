@@ -1,15 +1,16 @@
 #> Docker image build arguments:
-FROM almalinux:9.8
+FROM almalinux:9.9
 
 ARG IMAGE_VERSION=dev
+ARG FTS_VERSION=3.14.6
 ARG S6_OVERLAY_VERSION=3.2.2.0
 
 
-LABEL fts-version="3.14.4" \
+LABEL fts-version="${FTS_VERSION}" \
       image-version="${IMAGE_VERSION}" \
       description="FTS3 ActiveMQ Container" \
       maintainer="Dennis Lee <dylee@fnal.gov>" \
-      fts_activemq_version="3.14.4"
+      fts_activemq_version=${FTS_VERSION}
 
 #> Enable CRB repo
 COPY almalinux-crb.repo /etc/yum.repos.d/almalinux-crb.repo
@@ -30,14 +31,13 @@ dnf clean all
 rm -rf /var/cache/dnf
 EOF
 
-
 #> Install the FTS packages and dependencies
 #> Install FTS
 #> Install utils
 RUN <<EOF
 dnf install -y \
-fts-libs-3.14.4 \
-fts-activemq-3.14.4 \
+fts-libs-$FTS_VERSION \
+fts-activemq-$FTS_VERSION \
 gettext vo-client \
 procps which
 # Install mariadb
